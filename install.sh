@@ -27,6 +27,9 @@ ensure_codex() {
     hash -r
   fi
   command -v codex && codex --version
+  if ! codex login status >/dev/null 2>&1; then
+    codex login --device-auth
+  fi
 }
 
 if ! ensure_codex; then
